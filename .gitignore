@@ -5,3 +5,8 @@ __pycache__/
 .env
 .DS_Store
 /eval
+models/*.pt
+models/*.onnx
+mlflow.db
+mlruns/
+artifacts/
