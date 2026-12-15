@@ -10,3 +10,7 @@ models/*.onnx
 mlflow.db
 mlruns/
 artifacts/
+mlruns/
+mlflow.db
+models/*.pt
+models/*.onnx
