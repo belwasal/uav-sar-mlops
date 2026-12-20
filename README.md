@@ -117,16 +117,16 @@ curl -L -o models/yolo11s_finetuned.onnx https://github.com/belwasal/uav-sar-mlo
 curl -L -o models/yolo26s_finetuned.onnx https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/yolo26s_finetuned.onnx
 curl -L -o models/rtdetr_l_finetuned.onnx https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/rtdetr_l_finetuned.onnx
 ```
-  * Для быстрой проверки API и тестов без весов задайте `USE_MOCK_MODEL=true` в `.env`.
+Для быстрой проверки API и тестов без весов задайте `USE_MOCK_MODEL=true` в `.env`.
 
 ---
 
 ## MLflow и эксперименты
 
-Обучение/оценка 6 конфигураций (`YOLO11s`, `YOLO26s`, `RT-DETR-L` в режимах `zeroshot` и `finetuned`), экспорт в ONNX и запись метрик и артефактов в MLflow:
+Проверка результатов экспериментов 6 конфигураций: `YOLO11s`, `YOLO26s`, `RT-DETR-L` в режимах `zeroshot` и `finetuned`.
+Метрики, параметры и артефакты уже записаны в хранилище экспериментов; для проверки запускается интерфейс MLflow:
 
 ```bash
-python -m scripts.run_experiments
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
