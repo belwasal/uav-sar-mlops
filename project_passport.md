@@ -7,10 +7,10 @@
 * **Активная версия выпуска:** `v1_yolo26s_finetuned` (тег Docker-образа: `sar-person-detector:v1`).
 
 ## 2. Версии и воспроизводимость (Lineage)
-* **Окружение:** Python `3.11.2`, `ultralytics>=8.3.0`, `onnxruntime>=1.19.0`, `fastapi>=0.115.0`, `mlflow>=2.16.0`, `apache-airflow==2.10.4` (зависимости зафиксированы в `requirements.txt`).
+* **Окружение:** Python `3.11.2`, `ultralytics>=8.3.0`, `onnxruntime>=1.19.0`, `fastapi>=0.115.0`, `mlflow=3.18.0`, `apache-airflow==2.10.4` (зависимости зафиксированы в `requirements.txt` и `requirements-airflow.txt`).
 * **Данные обучения:** датасет **WiSARD** (`franky0pop/wisard`), спектр `VIS` (6 108 кадров из 8 полётов). Применён строгий **Group Split по вылетам** (`seed=42`, скрипт `scripts/prepare_data.py`), исключающий утечку соседних кадров видеопотока (`train`: 5 полётов, `val`: 2 полёта, `eval`: изолированный полёт `200717_Mission`).
 * **Проверочный набор (Eval):** `eval/eval_v1.jsonl` (14 кейсов: 8 `normal`, 2 `edge_empty_forest`, 2 `edge_small_person`, 2 `invalid`).
-* **Модель и признаки:** `yolo26s.pt` (дообученная на сплите WiSARD с заморозкой 10 слоёв `freeze=10`, `imgsz=800`, `lr0=0.001`, `epochs=12`, `batch=8`, `seed=42`) → экспортирована в `artifacts/published/yolo26s_finetuned.onnx` (`SHA-256`: `f8ca4e6fbb4bf543`).
+* **Модель и признаки:** `yolo26s.onnx` (дообученная на сплите WiSARD с заморозкой 10 слоёв `freeze=10`, `imgsz=800`, `lr0=0.001`, `epochs=12`, `batch=8`, `seed=42`) → экспортирована в `artifacts/published/yolo26s_finetuned.onnx` (`SHA-256`: `f8ca4e6fbb4bf543`).
 
 ## 3. Оценка качества и разбор ошибок
 * **Главная метрика выпуска:** **`Recall@FPPI=1.0`** (полнота обнаружения на FROC-кривой при ограничении не более 1 ложного срабатывания на кадр) при `IoU >= 0.3`.
@@ -37,7 +37,7 @@
 * **Airflow DAG:** `sar_person_detection_lifecycle` (`dags/sar_detection_dag.py`).
 * **Подтверждение работы:**
   * *Заблокированный запуск (`artifacts/airflow_blocked_run.log`):* `rtdetr_l_zeroshot.onnx` отклонена на шаге `validate` (`Recall@FPPI=1.0 = 0.5833 < 0.6000`, `Latency = 911.43 мс > 800.0 мс`), шаг `publish` заблокирован.
-  * *Успешный запуск (`artifacts/airflow_success_run.log`):* `yolo26s_finetuned.onnx` прошла все 4 шага (`APPROVED` → `publish`).
+  * *Успешный запуск (`artifacts/airflow_success_run.log`):* `yolo26s_finetuned.onnx` и `yolo11s_finetuned.onnx` прошли все 4 шага (`APPROVED` → `publish`).
   * *Поведение при повторе (Idempotency):* повторный запуск идемпотентно обновляет манифесты в `artifacts/pipeline_state/` и `artifacts/published/active_release.json`.
 
 ## 6. Сервис, контейнер и CI
@@ -49,6 +49,6 @@
 * **Логирование и метрики эксплуатации:** каждый запрос фиксируется в `artifacts/service_requests.jsonl` с полями `timestamp_utc`, `request_id` (UUID4), `status`, `http_code`, `model_version`, `image_resolution`, `input_size_kb`, `detections_count`, `latency_ms`.
 * **Сигналы деградации и откат (Rollback):**
   * *Пороги тревоги:* доля ошибок `HTTP 4xx/5xx > 5%`, задержка `p95 latency > 800 мс` на CPU или падение доли кадров с детекциями на контрольном потоке оператора ниже `0.60` (сбор отложенной разметки — через сохранение спорных кадров с пометкой координатора ПСО для пополнения `eval_v2`).
-  * *Процедура отката:* в файле `.env` переключить `ACTIVE_MODEL_VERSION` на резервный профиль `v0_yolo26s_zeroshot` (`MODEL_PATH=models/yolo26s_zeroshot.onnx`, `CONF_THRESHOLD=0.25`), перезапустить сервис/контейнер и выполнить smoke-test `GET /health` и `POST /predict`.
-* **Ресурсы и стоимость:** стоимость эксплуатации — `0 ₽` (локальный CPU); инференс 4K-снимка занимает ~220–415 мс и ~450 МБ RAM.
+  * *Процедура отката:* в файле `.env` переключить `ACTIVE_MODEL_VERSION` на резервный профиль `v1_yolo11s_finetuned` (`MODEL_PATH=models/v1_yolo11s_finetuned.onnx`, `CONF_THRESHOLD=0.25`), перезапустить сервис/контейнер и выполнить smoke-test `GET /health` и `POST /predict`.
+* **Ресурсы и стоимость:** стоимость эксплуатации — условно бесплатно (локальный CPU); инференс 4K-снимка занимает ~220–415 мс и ~450 МБ RAM.
 * **Безопасность и данные:** максимальный размер загружаемого файла ограничен `MAX_IMAGE_SIZE_MB=10` (`HTTP 413`), пустые и неграфические файлы отсекаются до вызова модели (`HTTP 400`). В логи не попадают изображения и секреты; `.env` исключён из Git через `.gitignore`.
