@@ -6,8 +6,6 @@
 [![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.10.4-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-## О проекте
-
 Сервис автоматического поиска людей (`person`) на снимках видимого спектра с БПЛА для поисково-спасательных операций (датасет **WiSARD**). Система принимает кадр через REST API, возвращает координаты ограничивающих рамок (`box: [x1, y1, x2, y2]`) и уверенность модели (`conf`), а при обновлении весов выполняет проверку качества (Quality Gate) перед выпуском.
 
 * **Задача и пользователь:** детекция людей на аэроснимках для координатора / оператора ПСО (быстрый просмотр большого числа кадров с вылета без пропуска людей).
