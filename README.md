@@ -155,9 +155,6 @@ python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-reca
 python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-recall 0.60 || true
 ```
 
-* **Блокированный прогон:** [`artifacts/airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)
-* **Успешный прогон:** [`artifacts/airflow_success_run.log`](artifacts/airflow_success_run.log)
-* **Состояние шагов:** [`artifacts/pipeline_state/`](artifacts/pipeline_state/)
 
 ### Airflow
 
@@ -168,14 +165,14 @@ python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-reca
 
 ```bash
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-export AIRFLOW_HOME=$(pwd)/airflow_home
-export AIRFLOW__CORE__DAGS_FOLDER=$(pwd)/dags
+export AIRFLOW_HOME="$(pwd)/airflow_home"
+export AIRFLOW__CORE__DAGS_FOLDER="$(pwd)/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
 export AIRFLOW__WEBSERVER__SHOW_TRIGGER_FORM_IF_NO_PARAMS=True
-export PYTHONPATH=$(pwd)
+export PYTHONPATH="$(pwd)"
 
-airflow db migrate
-airflow dags list
+.venv-airflow/bin/airflow db migrate
+.venv-airflow/bin/airflow dags list
 ```
 
 Оффлайн-запуск через CLI с сохранением логов:
@@ -191,6 +188,10 @@ airflow dags test sar_person_detection_lifecycle 2026-12-05 \
   --conf '{"model_path": "models/rtdetr_l_finetuned.onnx", "min_recall_fppi1": 0.60}' \
   > artifacts/airflow_success_run.log 2>&1
 ```
+
+* **Блокированный прогон:** [`artifacts/airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)
+* **Успешный прогон:** [`artifacts/airflow_success_run.log`](artifacts/airflow_success_run.log)
+* **Состояние шагов:** [`artifacts/pipeline_state/`](artifacts/pipeline_state/)
 
 Запуск веб-интерфейса:
 
