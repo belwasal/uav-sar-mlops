@@ -1,0 +1,15 @@
+{
+  "step": "publish",
+  "published_at_utc": "2026-12-06T19:18:33.011372+00:00",
+  "active_model_version": "v3_yolo26s_finetuned",
+  "registry_model_name": "sar_person_detector",
+  "registry_version": 3,
+  "mlflow_run_id": "065319f9e3a343b69ac467e05512ec18",
+  "model_path": "artifacts/published/yolo26s_finetuned.onnx",
+  "model_sha256": "f8ca4e6fbb4bf543",
+  "metrics": {
+    "Recall_at_FPPI_1_0": 0.8333,
+    "avg_latency_ms": 410.19,
+    "invalid_handled_ratio": 1.0
+  }
+}

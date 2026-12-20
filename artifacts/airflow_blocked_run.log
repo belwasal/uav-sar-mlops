@@ -1,0 +1,604 @@
+/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-06T18:21:35.132+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+[2026-12-06T18:21:35.133+0300] {plugins.py:37} INFO - setup plugin alembic.ext.checkconstraint_byname
+[2026-12-06T18:21:35.224+0300] {dagbag.py:588} INFO - Filling up the DagBag from /Users/regina/Desktop/MLOPS_project/sar_person_detection/dags
+[2026-12-06T18:21:35.247+0300] {dag.py:4435} INFO - dagrun id: sar_person_detection_lifecycle
+[2026-12-06T18:21:35.255+0300] {dag.py:4451} INFO - created dagrun <DagRun sar_person_detection_lifecycle @ 2026-12-06 00:00:00+00:00: manual__2026-12-06T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-06T18:21:35.264+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-06T18:21:35.264+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.prepare manual__2026-12-06T00:00:00+00:00 [scheduled]>
+[2026-12-06 18:21:35,498] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:35.498+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:35.502+0300] {taskinstance.py:731} INFO - ::endgroup::
+[PREPARE OK] Модель: rtdetr_l_zeroshot (sha256=1b3e7e140d8ca6d7)
+
+[2026-12-06 18:21:37,385] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T18:21:37.385+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T18:21:37.389+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-06T18:21:37.389+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=prepare, run_id=manual__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=, end_date=20261206T152137
+[2026-12-06T18:21:37.393+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-06T18:21:37.398+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-06T18:21:37.398+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.evaluate manual__2026-12-06T00:00:00+00:00 [scheduled]>
+[2026-12-06 18:21:37,405] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:37.405+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:37.405+0300] {taskinstance.py:731} INFO - ::endgroup::
+2026/12/06 18:21:44 INFO mlflow.tracking.fluent: Experiment with name 'sar_person_detection' does not exist. Creating a new experiment.
+
+[EVALUATE OK] rtdetr_l_zeroshot | Recall@FPPI=1.0: 0.5833 | mAP@0.5: 0.0739 | Latency: 319.02 ms
+
+[2026-12-06 18:21:45,578] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T18:21:45.578+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-06T18:21:45.590+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-06T18:21:45.591+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=evaluate, run_id=manual__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=, end_date=20261206T152145
+[2026-12-06T18:21:45.598+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-06T18:21:45.604+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-06T18:21:45.604+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [scheduled]>
+[2026-12-06 18:21:45,616] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:45.616+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:21:45.617+0300] {taskinstance.py:731} INFO - ::endgroup::
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06 18:21:47,794] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:21:47.794+0300] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:21:47.808+0300] {taskinstance.py:1225} INFO - Marking task as UP_FOR_RETRY. dag_id=sar_person_detection_lifecycle, task_id=validate, run_id=manual__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=, end_date=20261206T152147
+[2026-12-06T18:21:47.813+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-06T18:21:47.814+0300] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:21:47.820+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:48.845+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:49.863+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:50.880+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:51.897+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:52.919+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:53.936+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:54.953+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:55.968+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:56.989+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:58.005+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:21:59.024+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:00.043+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:01.065+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:02.085+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:03.097+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:04.115+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:05.132+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:06.153+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:07.171+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:08.188+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:09.206+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:10.240+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:11.264+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:12.298+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:13.315+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:14.341+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:15.363+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:16.387+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:17.414+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:18.434+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:19.457+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:20.478+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:21.501+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:22.523+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:23.544+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:24.566+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:25.587+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:26.607+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:27.622+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:28.643+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:29.664+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:30.688+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:31.709+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:32.735+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:33.755+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:34.776+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:35.797+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:36.816+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:37.835+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:38.855+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:39.907+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:40.941+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:41.960+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:42.993+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:44.011+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:45.029+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:46.051+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:47.079+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:48.096+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:49.107+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:50.126+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:51.147+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:52.164+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:53.188+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:54.206+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:55.223+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:56.241+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:57.259+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:58.278+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:22:59.292+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:00.308+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:01.331+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:02.352+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:03.376+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:04.402+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:05.420+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:06.443+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:07.460+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:08.481+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:09.505+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:10.533+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:11.555+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:12.577+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:13.596+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:14.618+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:15.639+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:16.659+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:17.681+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:18.695+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:19.717+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:20.739+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:21.765+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:22.786+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:23.803+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:24.839+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:25.878+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:26.901+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:27.921+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:28.938+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:29.954+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:30.968+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:31.984+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:33.004+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:34.029+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:35.051+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:36.075+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:37.097+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:38.117+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:39.140+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:40.158+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:41.175+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:42.195+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:43.221+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:44.244+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:45.261+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:46.283+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:47.306+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:48.324+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:49.340+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:50.363+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:51.384+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:52.408+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:53.428+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:54.455+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:55.476+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:56.499+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:57.519+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:58.542+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:23:59.563+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:00.589+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:01.605+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:02.626+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:03.643+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:04.665+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:05.686+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:06.710+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:07.734+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:08.831+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:09.861+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:10.929+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:11.954+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:12.977+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:14.001+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:15.026+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:16.049+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:17.072+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:18.093+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:19.114+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:20.130+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:21.152+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:22.173+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:23.197+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:24.218+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:25.238+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:26.262+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:27.280+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:28.300+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:29.321+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:30.343+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:31.364+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:32.386+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:33.407+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:34.431+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:35.449+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:36.475+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:37.498+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:38.515+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:39.535+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:40.557+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:41.578+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:42.600+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:43.627+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:44.650+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:45.668+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:46.690+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:47.711+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:48.735+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:49.760+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:50.781+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:51.798+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:52.818+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:53.841+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:54.863+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:55.886+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:56.907+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:57.923+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:58.942+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:24:59.958+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:00.979+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:02.004+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:03.029+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:04.056+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:05.079+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:06.099+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:07.121+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:08.136+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:09.159+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:10.183+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:11.202+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:12.224+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:13.245+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:14.268+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:15.284+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:16.300+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:17.315+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:18.330+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:19.350+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:20.373+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:21.396+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:22.423+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:23.441+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:24.463+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:25.487+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:26.508+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:27.530+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:28.558+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:29.581+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:30.603+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:31.627+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:32.649+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:33.672+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:34.696+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:35.717+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:36.738+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:37.764+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:38.789+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:39.807+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:40.831+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:41.851+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:42.873+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:43.895+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:44.918+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:45.941+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:46.960+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:47.980+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:49.003+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:50.024+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:51.042+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:52.066+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:53.088+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:54.107+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:55.127+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:56.146+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:57.166+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:58.191+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:25:59.207+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:00.224+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:01.245+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:02.267+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:03.288+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:04.313+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:05.336+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:06.352+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:07.373+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:08.396+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:09.424+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:10.440+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:11.456+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:12.477+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:13.498+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:14.519+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:15.545+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:16.564+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:17.585+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:18.606+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:19.627+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:20.650+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:21.669+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:22.700+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:23.721+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:24.743+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:25.765+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:26.788+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:27.805+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:28.832+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:29.850+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:30.872+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:31.888+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:32.908+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:33.926+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:34.949+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:35.970+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:36.988+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:38.007+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:39.026+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:40.048+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:41.069+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:42.094+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:43.116+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:44.133+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:45.155+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:46.176+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:47.199+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-06T00:00:00+00:00 [None]>, <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [up_for_retry]>}
+[2026-12-06T18:26:48.226+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-06T18:26:48.227+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [scheduled]>
+[2026-12-06 18:26:48,252] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:26:48.252+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-06T00:00:00+00:00'
+[2026-12-06T18:26:48.253+0300] {taskinstance.py:731} INFO - ::endgroup::
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06 18:26:50,807] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:26:50.807+0300] {taskinstance.py:3311} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:26:50.820+0300] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=sar_person_detection_lifecycle, task_id=validate, run_id=manual__2026-12-06T00:00:00+00:00, execution_date=20261206T000000, start_date=, end_date=20261206T152650
+[2026-12-06T18:26:50.824+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-06T18:26:50.824+0300] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-06T00:00:00+00:00 [failed]>
+Traceback (most recent call last):
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3005, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3159, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3183, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 422, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/.venv/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 36, in _run_validate
+    _exec_step(f"from pipeline.steps import step_validate; step_validate(min_recall_fppi1={min_rec}, max_latency_ms={max_lat})")
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/dags/sar_detection_dag.py", line 20, in _exec_step
+    raise RuntimeError(f"Step failed with exit code {res.returncode}:\n{res.stderr}")
+RuntimeError: Step failed with exit code 1:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/regina/Desktop/MLOPS_project/sar_person_detection/pipeline/steps.py", line 157, in step_validate
+    raise ValueError(msg)
+ValueError: [QUALITY GATE BLOCKED] Модель rtdetr_l_zeroshot отклонена: Recall@FPPI=1.0 (0.5833) < порога (0.6000)
+
+[2026-12-06T18:26:50.832+0300] {dagrun.py:823} ERROR - Marking run <DagRun sar_person_detection_lifecycle @ 2026-12-06 00:00:00+00:00: manual__2026-12-06T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> failed
+[2026-12-06T18:26:50.832+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=sar_person_detection_lifecycle, execution_date=2026-12-06 00:00:00+00:00, run_id=manual__2026-12-06T00:00:00+00:00, run_start_date=2026-12-06 00:00:00+00:00, run_end_date=2026-12-06 15:26:50.832660+00:00, run_duration=55610.83266, state=failed, external_trigger=False, run_type=manual, data_interval_start=2026-12-06 00:00:00+00:00, data_interval_end=2026-12-06 00:00:00+00:00, dag_hash=None
+DagRun failed

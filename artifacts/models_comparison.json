@@ -1,0 +1,172 @@
+{
+  "models": [
+    {
+      "run_name": "yolo11s_zeroshot",
+      "run_id": "124576b3165c48418b84fab92fdc9c42",
+      "Recall@FPPI=1.0": 0.6667,
+      "CI95": [
+        0.3,
+        0.9286
+      ],
+      "mAP_50": 0.1733,
+      "AP_small": 0.0,
+      "F1": 0.0,
+      "FP/1000": 250.0,
+      "Robustness": 0.0,
+      "GT_Saliency": 0.0114,
+      "Latency_ms": 210.01
+    },
+    {
+      "run_name": "yolo11s_finetuned",
+      "run_id": "48878a28790d4179bbac43835f0b257e",
+      "Recall@FPPI=1.0": 0.6667,
+      "CI95": [
+        0.25,
+        1.0
+      ],
+      "mAP_50": 0.3707,
+      "AP_small": 0.0,
+      "F1": 0.3636,
+      "FP/1000": 1083.33,
+      "Robustness": 0.0,
+      "GT_Saliency": 0.0128,
+      "Latency_ms": 360.83
+    },
+    {
+      "run_name": "yolo26s_zeroshot",
+      "run_id": "da8b1a6e03274e25a9cdcc20cdac2e4b",
+      "Recall@FPPI=1.0": 0.6667,
+      "CI95": [
+        0.3327,
+        0.9231
+      ],
+      "mAP_50": 0.1881,
+      "AP_small": 0.0,
+      "F1": 0.25,
+      "FP/1000": 0.0,
+      "Robustness": 0.0,
+      "GT_Saliency": 0.0136,
+      "Latency_ms": 376.98
+    },
+    {
+      "run_name": "yolo26s_finetuned",
+      "run_id": "f86f169c581b4e5882e11bd9cdd7a9d2",
+      "Recall@FPPI=1.0": 0.8333,
+      "CI95": [
+        0.5552,
+        1.0
+      ],
+      "mAP_50": 0.3595,
+      "AP_small": 0.0,
+      "F1": 0.4348,
+      "FP/1000": 166.67,
+      "Robustness": 1.1111,
+      "GT_Saliency": 0.0139,
+      "Latency_ms": 411.03
+    },
+    {
+      "run_name": "rtdetr_l_zeroshot",
+      "run_id": "ea291c7de1074d238e972b29a6f37f81",
+      "Recall@FPPI=1.0": 0.5833,
+      "CI95": [
+        0.1818,
+        0.9002
+      ],
+      "mAP_50": 0.0739,
+      "AP_small": 0.0,
+      "F1": 0.1481,
+      "FP/1000": 2833.33,
+      "Robustness": 0.0,
+      "GT_Saliency": 0.0111,
+      "Latency_ms": 911.43
+    },
+    {
+      "run_name": "rtdetr_l_finetuned",
+      "run_id": "065321832259412fb1a2575785d55b4e",
+      "Recall@FPPI=1.0": 0.5833,
+      "CI95": [
+        0.25,
+        0.9375
+      ],
+      "mAP_50": 0.4783,
+      "AP_small": 0.0,
+      "F1": 0.3333,
+      "FP/1000": 1333.33,
+      "Robustness": 0.7143,
+      "GT_Saliency": 0.015,
+      "Latency_ms": 424.37
+    }
+  ],
+  "paired_bootstrap_comparisons": {
+    "yolo11s_finetuned_vs_zeroshot": {
+      "recall_fppi1_diff_pp": 0.0,
+      "recall_fppi1_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "recall_p_value": 1.0,
+      "map50_diff_pp": 0.0,
+      "map50_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "map50_p_value": 1.0
+    },
+    "yolo26s_finetuned_vs_zeroshot": {
+      "recall_fppi1_diff_pp": 0.0,
+      "recall_fppi1_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "recall_p_value": 1.0,
+      "map50_diff_pp": 7.92,
+      "map50_ci95_pp": [
+        7.92,
+        7.92
+      ],
+      "map50_p_value": 0.0
+    },
+    "rtdetr_finetuned_vs_zeroshot": {
+      "recall_fppi1_diff_pp": 0.0,
+      "recall_fppi1_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "recall_p_value": 1.0,
+      "map50_diff_pp": 7.36,
+      "map50_ci95_pp": [
+        7.36,
+        7.36
+      ],
+      "map50_p_value": 0.0
+    },
+    "rtdetr_vs_yolo11s_finetuned": {
+      "recall_fppi1_diff_pp": 0.0,
+      "recall_fppi1_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "recall_p_value": 1.0,
+      "map50_diff_pp": 0.0,
+      "map50_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "map50_p_value": 1.0
+    },
+    "rtdetr_vs_yolo26s_finetuned": {
+      "recall_fppi1_diff_pp": 0.0,
+      "recall_fppi1_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "recall_p_value": 1.0,
+      "map50_diff_pp": 0.0,
+      "map50_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "map50_p_value": 1.0
+    }
+  }
+}

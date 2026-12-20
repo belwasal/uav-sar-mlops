@@ -1,0 +1,33 @@
+name: SAR Person Detection CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-and-quality-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn[standard] python-multipart pydantic pydantic-settings \
+                      opencv-python-headless onnxruntime numpy Pillow scipy mlflow pytest httpx
+
+      - name: Run pytest (API, risk inputs, and Quality Gate)
+        env:
+          PYTHONPATH: .
+          USE_MOCK_MODEL: "true"
+        run: |
+          pytest -v tests/test_service.py

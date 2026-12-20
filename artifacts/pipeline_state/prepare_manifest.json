@@ -1,0 +1,10 @@
+{
+  "step": "prepare",
+  "timestamp_utc": "2026-12-06T19:18:15.261184+00:00",
+  "model_name": "yolo26s_finetuned",
+  "model_path": "models/yolo26s_finetuned.onnx",
+  "model_sha256": "f8ca4e6fbb4bf543",
+  "eval_path": "eval/eval_v1.jsonl",
+  "eval_sha256": "e86fde2ef9e4b8ca",
+  "eval_cases_count": 14
+}

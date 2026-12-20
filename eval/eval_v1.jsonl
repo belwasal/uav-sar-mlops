@@ -1,0 +1,14 @@
+{"id": "case_01", "image_path": "eval/images/01.jpg", "category": "normal", "expected_person": true, "boxes": [[2703, 1586, 2984, 1844], [2924, 1500, 3167, 1893]]}
+{"id": "case_02", "image_path": "eval/images/02.jpg", "category": "normal", "expected_person": true, "boxes": [[776, 711, 899, 840]]}
+{"id": "case_03", "image_path": "eval/images/03.jpg", "category": "normal", "expected_person": true, "boxes": [[2070, 1139, 2190, 1274], [2674, 1430, 2776, 1532]]}
+{"id": "case_04", "image_path": "eval/images/04.jpg", "category": "normal", "expected_person": true, "boxes": [[1367, 1547, 1505, 1670]]}
+{"id": "case_05", "image_path": "eval/images/05.jpg", "category": "normal", "expected_person": true, "boxes": [[2168, 887, 2303, 1073]]}
+{"id": "case_06", "image_path": "eval/images/06.jpg", "category": "normal", "expected_person": true, "boxes": [[2290, 1232, 2419, 1406]]}
+{"id": "case_07", "image_path": "eval/images/07.jpg", "category": "normal", "expected_person": true, "boxes": [[1881, 1199, 1932, 1283]]}
+{"id": "case_08", "image_path": "eval/images/08.jpg", "category": "normal", "expected_person": true, "boxes": [[1939, 1464, 1966, 1497]]}
+{"id": "case_09", "image_path": "eval/images/09.jpg", "category": "edge_empty_forest", "expected_person": false, "boxes": []}
+{"id": "case_10", "image_path": "eval/images/10.jpg", "category": "edge_empty_forest", "expected_person": false, "boxes": []}
+{"id": "case_11", "image_path": "eval/images/11.jpg", "category": "edge_small_person", "expected_person": true, "boxes": [[1967, 1442, 1986, 1473]]}
+{"id": "case_12", "image_path": "eval/images/12.jpg", "category": "edge_small_person", "expected_person": true, "boxes": [[1970, 1429, 1988, 1459]]}
+{"id": "case_13", "image_path": "eval/images/invalid_text.jpg", "category": "invalid", "expected_person": false, "boxes": []}
+{"id": "case_14", "image_path": "eval/images/invalid_empty.jpg", "category": "invalid", "expected_person": false, "boxes": []}

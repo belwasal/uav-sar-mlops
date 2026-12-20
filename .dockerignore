@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+wisard_raw/
+wizard_raw/
+data/
+runs/
+airflow_home/
+mlruns/
+mlflow.db
+notebooks/
