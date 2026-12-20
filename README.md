@@ -72,7 +72,7 @@ flowchart LR
 ## Установка и конфигурация
 
 ```bash
-git clone [https://github.com/belwasal/uav-sar-mlops.git](https://github.com/belwasal/uav-sar-mlops.git)
+git clone https://github.com/belwasal/uav-sar-mlops.git
 cd uav-sar-mlops
 
 python3.11 -m venv .venv
