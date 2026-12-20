@@ -141,10 +141,11 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 ```bash
 # 1. Блокировка слабой модели на validate (Quality Gate)
-python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-recall 0.60 || true
+python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60
 
 # 2. Успешный релиз и регистрация в MLflow Model Registry
-python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60
+python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-recall 0.60 || true
+python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-recall 0.60 || true
 ```
 
 * **Блокированный прогон:** [`artifacts/airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)
