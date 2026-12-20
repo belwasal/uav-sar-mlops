@@ -1,145 +1,179 @@
-# SAR Person Detection — MLOps Lifecycle Project
+# UAV SAR Person Detection
 
-Сквозной учебный MLOps-проект по обнаружению людей на аэрофотоснимках с БПЛА для поисково-спасательных операций (*Search and Rescue*).
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![MLflow](https://img.shields.io/badge/MLflow-2.16+-0194E2?logo=mlflow&logoColor=white)](https://mlflow.org/)
+[![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.10.4-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-* **Пользователь системы:** оператор БПЛА / координатор поисково-спасательного отряда (ПСО).
-* **Решаемая задача:** автоматическая детекция людей (`class: person`) на кадрах видимого спектра (`VIS`) с возвратом координат ограничивающих рамок `[x1, y1, x2, y2]` и уверенности модели.
-* **Выбранный путь реализации:** **Путь В** (локальная компактная ML-модель с CPU-инференсом через ONNX Runtime, без платных API и облачных серверов).
-* **Активный релиз:** `v1_yolo26s_finetuned` (`Recall@FPPI=1.0 = 0.8333`, `Latency = 221.37 мс` на CPU).
+Детекция людей (`person`) на снимках с БПЛА (Search & Rescue, датасет **WiSARD**) для координатора/оператора ПСО.
+Путь реализации: **Вариант В** (локальная ML-модель, CPU-only, ONNX Runtime). Метрики, версии и `run_id` — в [`project_passport.md`](project_passport.md).
 
 ---
 
-## Архитектура проекта
+## Архитектура и пайплайн
 
-```text
-sar_person_detection/
-├── app/                     # FastAPI-сервис (/health, /version, /predict) и адаптер модели
-├── pipeline/                # Модули метрик (FROC, COCO, Bootstrap), TIDE, D-RISE XAI и шаги пайплайна
-├── dags/                    # Apache Airflow DAG (prepare -> evaluate -> validate -> publish)
-├── scripts/                 # Скрипты подготовки данных (Group Split) и прогона экспериментов в MLflow
-├── eval/                    # Версионированный проверочный набор eval_v1.jsonl (14 кейсов) и изображения
-├── tests/                   # Автотесты pytest (API, обработка ошибок, Quality Gate)
-├── artifacts/               # Отчёты оценки, карты значимости D-RISE, логи Airflow и FastAPI
-├── notebooks/               # Разведочный анализ данных (EDA.ipynb)
-├── Dockerfile               # Контейнеризация CPU-сервиса на базе python:3.11-slim
-├── .github/workflows/ci.yml # Автоматический CI (pytest + Quality Gate)
-├── requirements.txt         # Зафиксированные зависимости окружения
-├── .env.example             # Шаблон переменных окружения без секретов (с профилем отката)
-└── project_passport.md      # Паспорт проекта со всеми версиями, run_id и метриками
+```mermaid
+flowchart LR
+    A[<b>1. prepare</b><br/>SHA-256 lineage] --> B[<b>2. evaluate</b><br/>ONNX CPU + метрики]
+    B --> C{<b>3. validate</b><br/>Quality Gate}
+    C -- APPROVED --> D[<b>4. publish</b><br/>Релиз + MLflow Registry]
+    C -- REJECTED --> E[Блокировка<br/>и лог ошибки]
 ```
 
+| Путь | Назначение |
+| --- | --- |
+| [`project_passport.md`](project_passport.md) | Паспорт проекта: версии, метрики, `run_id`, разбор ошибок, rollback |
+| [`app/`](app/) | FastAPI-сервис ([`main.py`](app/main.py)), конфигурация ([`config.py`](app/config.py)), адаптер инференса ([`adapter.py`](app/adapter.py)) |
+| [`pipeline/`](pipeline/) | Метрики ([`metrics.py`](pipeline/metrics.py)), TIDE ([`tide_errors.py`](pipeline/tide_errors.py)), D-RISE XAI ([`xai_drise.py`](pipeline/xai_drise.py)), ONNX-детектор ([`evaluator.py`](pipeline/evaluator.py)), шаги и Quality Gate ([`steps.py`](pipeline/steps.py), [`run_pipeline.py`](pipeline/run_pipeline.py)) |
+| [`dags/`](dags/) | Airflow DAG [`sar_detection_dag.py`](dags/sar_detection_dag.py) (`prepare >> evaluate >> validate >> publish`) |
+| [`scripts/`](scripts/) | Подготовка сплита ([`prepare_data.py`](scripts/prepare_data.py)) и прогон экспериментов ([`run_experiments.py`](scripts/run_experiments.py)) |
+| [`eval/`](eval/) | Эталон [`eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов) и изображения ([`eval/images/`](eval/images/)) |
+| [`tests/`](tests/) | Автотесты [`test_service.py`](tests/test_service.py) (API, валидация входов, Quality Gate) |
+| [`artifacts/`](artifacts/) | Отчёты ([`models_comparison.json`](artifacts/models_comparison.json), `eval_report_*.json`), логи ([`service_requests.jsonl`](artifacts/service_requests.jsonl), [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log), [`airflow_success_run.log`](artifacts/airflow_success_run.log)), карты [`xai/`](artifacts/xai/), превью [`flights_preview/`](artifacts/flights_preview/) |
+| [`Dockerfile`](Dockerfile) · [`.dockerignore`](.dockerignore) | CPU-образ на базе `python:3.11-slim` |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI: `pytest` и проверка Quality Gate (`USE_MOCK_MODEL=true`) |
+
 ---
 
-## Требования и установка окружения
+## Prerequisites
 
-* **ОС:** macOS / Linux / Windows (WSL2)
-* **Python:** `3.11`
-* **Железо:** CPU (обучение, инференс, MLflow и Airflow работают локально без GPU)
+* Python 3.11+ (`venv` / `pip`)
+* Linux / macOS / Windows (WSL2)
+* CPU-only (GPU не требуется)
+* Docker *(для сборки и smoke-test контейнера)*
 
-### 1. Клонирование и установка основных зависимостей
+---
+
+## Установка и конфигурация
+
 ```bash
-git clone <URL_вашего_репозитория>
-cd sar_person_detection
+git clone [https://github.com/belwasal/uav-sar-mlops.git](https://github.com/belwasal/uav-sar-mlops.git)
+cd uav-sar-mlops
 
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+pip install --upgrade pip && pip install -r requirements.txt
+
 cp .env.example .env
 ```
 
-### 2. Получение данных и подготовка выборок
-1. Скачайте открытый датасет **WiSARD** (*Wilderness Search and Rescue Dataset*) с Kaggle (`franky0pop/wisard`) в `~/Downloads/wisard.zip`.
-2. Выполните выборочную распаковку цветных кадров (`VIS`) в `wizard_raw/` (см. `notebooks/EDA.ipynb`) и запустите строгий Group Split по вылетам (без утечки соседних кадров):
-   ```bash
-   python scripts/prepare_data.py
-   ```
-   *(Эталонный проверочный набор `eval/eval_v1.jsonl` и 14 тестовых файлов уже зафиксированы в репозитории).*
+Основные переменные окружения (шаблон — [`.env.example`](.env.example), рабочий `.env` в [`.gitignore`](.gitignore)):
+
+| Переменная | Описание | По умолчанию |
+| --- | --- | --- |
+| `APP_ENV` | Окружение | `local` |
+| `MAX_IMAGE_SIZE_MB` | Лимит размера загружаемого файла | `10` |
+| `LOG_FILE_PATH` | Путь к JSONL-журналу запросов | `artifacts/service_requests.jsonl` |
+| `USE_MOCK_MODEL` | Mock-инференс для CI/тестов и запуска без весов `.onnx` | `false` |
+| `ACTIVE_MODEL_VERSION` | Версия активной модели | `v1_yolo26s_finetuned` |
+| `MODEL_PATH` | Путь к весам `.onnx` | `artifacts/published/yolo26s_finetuned.onnx` |
+| `CONF_THRESHOLD` | Порог уверенности детекции | `0.25` |
+| `IOU_THRESHOLD` | Порог IoU (NMS) | `0.45` |
+| `MLFLOW_TRACKING_URI` | URI трекинга MLflow | `sqlite:///mlflow.db` |
+| `MLFLOW_EXPERIMENT_NAME` | Имя эксперимента | `sar_person_detection_v2` |
 
 ---
 
-## Запуск веб-интерфейсов
+## Данные и eval-набор
 
-### 1. FastAPI-сервис (Swagger UI)
-```bash
-.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-* **Адрес в браузере:** `127.0.0.1:8000/docs` (тестирование загрузки снимков через `POST /predict`, проверка `GET /health` и `GET /version`).
-* **Примеры CLI-запросов:**
-  ```bash
-  curl -s http://127.0.0
-  curl -s http://127.0.0
-  curl -s -X POST http://127.0.0 -F "file=@eval/images/01.jpg"
-  ```
-* **Просмотр структурированных логов запросов (`request_id`, задержка, статус, версия):**
-  ```bash
-  cat artifacts/service_requests.jsonl
-  ```
-
-### 2. MLflow UI (эксперименты и Model Registry)
-```bash
-.venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
-```
-* **Адрес в браузере:** `127.0.0.1:5000` (эксперимент `sar_person_detection_v2`, зарегистрированная модель `sar_person_detector`).
-
-### 3. Apache Airflow (4-шаговый конвейер и веб-UI)
-*Примечание: MLflow 3.x требует `sqlalchemy>=2.0`, а Airflow 2.10 использует `sqlalchemy<2.0`. На одном ноутбуке инструменты запускаются последовательно или в отдельном окружении `.venv_airflow`.*
-
-```bash
-pip install apache-airflow==2.10.4
-
-unset AIRFLOW_HOME AIRFLOW__CORE__DAGS_FOLDER AIRFLOW__CORE__LOAD_EXAMPLES AIRFLOW__WEBSERVER__SHOW_TRIGGER_FORM_IF_NO_PARAMS PYTHONPATH
-export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
-export AIRFLOW_HOME="\$PWD/airflow_home"
-export AIRFLOW__CORE__DAGS_FOLDER="\$PWD/dags"
-export AIRFLOW__CORE__LOAD_EXAMPLES=False
-export AIRFLOW__WEBSERVER__SHOW_TRIGGER_FORM_IF_NO_PARAMS=True
-export PYTHONPATH="\$PWD"
-
-airflow db migrate
-
-# Проверка DAG в CLI (оффлайн-режим)
-airflow dags test sar_person_detection_lifecycle 2026-12-06 \
-  --conf '{"model_path": "models/yolo26s_finetuned.onnx", "min_recall_fppi1": 0.60}'
-
-# Запуск веб-интерфейса Airflow (адрес: 127.0.0.1:8080, логин admin)
-airflow standalone
-```
-*(Для повторного запуска MLflow UI в том же окружении выполните: `pip install --upgrade "sqlalchemy>=2.0.0"`).*
+* **Источник:** [WiSARD](https://www.kaggle.com/datasets/franky0pop/wisard) (снимки видимого спектра `_VIS_`). Разделение — **Group Split по вылетам** ([`scripts/prepare_data.py`](scripts/prepare_data.py)).
+* **Eval-набор:** [`eval/eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов: `01–08.jpg` — `normal`, `09–10.jpg` — `edge_empty_forest`, `11–12.jpg` — `edge_small_person`, `invalid_text.jpg` и `invalid_empty.jpg` — `invalid`).
+* **Веса моделей (`*.pt`, `*.onnx`)** и сырые данные (`data/`, `wisard_raw/`) исключены через [`.gitignore`](.gitignore).
 
 ---
 
-## Запуск обучения, пайплайна, тестов и Docker
+## MLflow и эксперименты
 
-### 1. Обучение и сравнение 6 конфигураций в MLflow
 ```bash
 python -m scripts.run_experiments
+mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-### 2. Запуск 4-шагового Pipeline и Quality Gate без Airflow
+UI: `http://127.0.0.1:5000`. Сводка метрик — [`artifacts/models_comparison.json`](artifacts/models_comparison.json), карты D-RISE — [`artifacts/xai/`](artifacts/xai/).
+
+---
+
+## Pipeline и Airflow
+
+### CLI
+
 ```bash
-# Сценарий 1: Блокировка слабой модели (rtdetr_l_zeroshot: Recall@FPPI=1.0 = 0.5833 < 0.60, Latency > 800 мс)
-python -m pipeline.run_pipeline --model models/rtdetr_l_zeroshot.onnx --min-recall 0.60
+# Блокировка слабой модели на validate (Quality Gate)
+python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-recall 0.60 || true
 
-# Сценарий 2: Успешный выпуск победителя (yolo26s_finetuned: Recall@FPPI=1.0 = 0.8333 >= 0.60)
-python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-recall 0.60
+# Успешный релиз и регистрация в MLflow Model Registry
+python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60
 ```
 
-### 3. Автотесты (`pytest`) и GitHub Actions CI
+Логи прогонов: [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log), [`airflow_success_run.log`](artifacts/airflow_success_run.log). Состояние шагов: [`artifacts/pipeline_state/`](artifacts/pipeline_state/).
+
+### Airflow
+
+DAG `sar_person_detection_lifecycle` ([`dags/sar_detection_dag.py`](dags/sar_detection_dag.py)), `prepare >> evaluate >> validate >> publish`, `retries=1`.
+
 ```bash
-PYTHONPATH=. pytest -v tests/test_service.py
-```
-В GitHub Actions (`.github/workflows/ci.yml`) тесты и проверка Quality Gate запускаются автоматически при каждом `push` и `pull_request` в режиме `USE_MOCK_MODEL=true` без скачивания тяжёлых весов.
+export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+export AIRFLOW_HOME=$(pwd)/airflow_home
+export AIRFLOW__CORE__DAGS_FOLDER=$(pwd)/dags
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+export PYTHONPATH=$(pwd)
 
-### 4. Сборка и запуск Docker-контейнера
+airflow db migrate
+airflow dags list
+airflow standalone
+```
+
+UI: `http://localhost:8080`.
+
+---
+
+## FastAPI и Docker
+
+### Локальный запуск
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Эндпоинты: `GET /health`, `GET /version`, `POST /predict` (`multipart/form-data`). Swagger UI: `http://127.0.0.1:8000/docs`.
+
+```bash
+curl -s [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
+curl -s [http://127.0.0.1:8000/version](http://127.0.0.1:8000/version)
+curl -s -X POST [http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict) -F "file=@eval/images/01.jpg"
+```
+
+### Docker
+
 ```bash
 docker build -t sar-person-detector:v1 .
-docker run -d --name sar-service -p 8000:8000 sar-person-detector:v1
-curl -s http://127.0.0
+docker run -d --name sar-test -p 8001:8000 -e USE_MOCK_MODEL=true sar-person-detector:v1
+curl -s [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)
+docker stop sar-test && docker rm sar-test
 ```
 
 ---
 
-## Типичные сбои и ограничения
-* **Предел обнаружения сверхмалых целей:** при сжатии 4K-снимка (`3840×2160`) до `800×800` объекты площадью `< 600 px²` сжимаются до нескольких пикселей и могут пропускаться без нарезки кадра на тайлы (SAHI).
-* **Airflow на macOS:** при запуске `airflow standalone` возможен системный конфликт `fork()` с OpenMP/ONNX Runtime; для стабильной работы используется переменная `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES` и запуск шагов DAG в изолированных подпроцессах (`subprocess.run`).
+## Тесты и CI
+
+```bash
+PYTHONPATH=. USE_MOCK_MODEL=true pytest -v tests/test_service.py
+```
+
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) гоняет `pytest` и проверку Quality Gate на каждый `push` и `pull_request` без GPU и скачивания весов.
+
+---
+
+## Логирование и Rollback
+
+* **Логи:** JSONL в [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl) (`timestamp_utc`, `request_id`, `status`, `http_code`, `model_version`, `input_size_kb`, `latency_ms`). Бинарные кадры и секреты не логируются.
+* **Откат:** переключить `ACTIVE_MODEL_VERSION` и `MODEL_PATH` в `.env` на резервный профиль из [`.env.example`](.env.example), перезапустить сервис и выполнить smoke-test (`GET /version`, `POST /predict`).
+
+---
+
+## Ограничения и Troubleshooting
+
+* **Веса `.onnx`:** исключены через `.gitignore`; для проверки API и тестов без обучения задайте `USE_MOCK_MODEL=true` в `.env`.
+* **Airflow на macOS:** для избежания блокировок `fork()` + OpenMP/`onnxruntime` требуется `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES`.
+* **Качество и latency:** возможны пропуски экстремально мелких целей (`eval/images/11.jpg`, `edge_small_person`); задержка на CPU для 4K-кадров составляет ~300–660 мс.
