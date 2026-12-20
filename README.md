@@ -278,15 +278,51 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) автомати
 
 ### Логирование
 
-* **Файл:** [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl)
-* **Поля:** `timestamp_utc`, `request_id`, `status`, `http_code`, `model_version`, `input_size_kb`, `latency_ms`
-* Бинарные кадры и секреты в логи не попадают.
+- **Файл:** [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl)
+- **Поля:** `timestamp_utc`, `request_id`, `status`, `http_code`, `model_version`, `input_size_kb`, `latency_ms`
+- Бинарные кадры и секреты в логи не попадают.
 
-### Откат
+Посмотреть последние 5 записей лога:
 
-1. Переключить `ACTIVE_MODEL_VERSION` и `MODEL_PATH` в `.env` на резервный профиль из [`.env.example`](.env.example).
-2. Перезапустить сервис (`uvicorn` или Docker-контейнер).
-3. Выполнить smoke-test (`GET /version`, `POST /predict`).
+```bash
+tail -n 5 artifacts/service_requests.jsonl
+```
+
+Пример записи:
+```json
+{"timestamp_utc": "2026-12-20T22:15:01Z", "request_id": "a1b2c3d4", "status": "ok", "http_code": 200, "model_version": "v1_yolo26s_finetuned", "input_size_kb": 142.5, "latency_ms": 48.2}
+```
+
+Откат (Rollback) на резервную модель
+Если активная версия v1_yolo26s_finetuned работает нестабильно, переключите сервис на baseline-профиль v1_yolo11s_finetuned из `.env.example`:
+1. В файле `.env` закомментируйте блок активной версии и раскомментируйте заготовку для отката:
+```txt
+# Активная версия (отключена на время отката)
+# ACTIVE_MODEL_VERSION=v1_yolo26s_finetuned
+# MODEL_PATH=artifacts/published/yolo26s_finetuned.onnx
+
+# Откат на baseline YOLO11s finetuned
+ACTIVE_MODEL_VERSION=v0_yolo11s_finetuned
+MODEL_PATH=models/yolo11s_finetuned.onnx
+CONF_THRESHOLD=0.25
+IOU_THRESHOLD=0.45
+```
+2. Перезапустите сервис:
+
+* Локально (uvicorn): остановите текущий процесс и запустите снова:
+```bash
+PYTHONPATH="$(pwd)" .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+* В Docker: пересоздайте контейнер с обновлённым `.env`:
+```bash
+docker stop sar-test && docker rm sar-test
+docker run -d --name sar-test -p 8001:8000 --env-file .env sar-person-detector:v1
+```
+3. Выполните smoke-test:
+```bash
+curl -s http://127.0.0.1:8000/version; echo ""
+curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/01.jpg"; echo ""
+```
 
 ---
 
