@@ -213,29 +213,52 @@ PATH="$(pwd)/.venv-airflow/bin:$PATH" airflow standalone
 ### Локальный запуск
 
 ```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 * **Swagger UI:** `http://127.0.0.1:8000/docs`
 * **Эндпоинты:** `GET /health`, `GET /version`, `POST /predict` (`multipart/form-data`)
 
 Примеры запросов:
-
+Открыть новое окно терминала. Перейти в директорию с проектом и запустить следующие запросы:
 ```bash
-curl -s [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
-curl -s [http://127.0.0.1:8000/version](http://127.0.0.1:8000/version)
-curl -s -X POST [http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict) -F "file=@eval/images/01.jpg"
-curl -s -X POST [http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict) -F "file=@eval/images/09.jpg"
-curl -s -X POST [http://127.0.0.1:8000/predict](http://127.0.0.1:8000/predict) -F "file=@eval/images/invalid_text.jpg"
+curl -s http://127.0.0.1:8000/health; echo ""
+curl -s http://127.0.0.1:8000/version; echo ""
+curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/01.jpg"; echo ""
+curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/09.jpg"; echo ""
+curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/invalid_text.jpg"; echo ""
 ```
 
 ### Docker
+1. Установка Docker (если ещё не установлен)
 
+* **macOS:** установите [Docker Desktop](https://www.docker.com/products/docker-desktop/) или через Homebrew:
+  ```bash
+  brew install --cask docker
+  ```
+* **Windows:** установите Docker Desktop for Windows (потребуется WSL 2).
+* Linux (Ubuntu/Debian):
+```bash
+sudo apt-get update && sudo apt-get install -y docker.io
+sudo systemctl enable --now docker
+```
+2. Запуск Docker-демона
+Перед сборкой образа убедитесь, что Docker запущен:
+
+На macOS: откройте приложение Docker (open -a Docker) и дождитесь статуса Engine running в верхней панели (если используете альтернативу: colima start или open -a OrbStack).
+
+Проверьте доступность демона:
+```bash
+docker ps
+```
+(Если выводится Cannot connect to the Docker daemon — Docker не запущен.
+3. Сборка образа и проверка API
 ```bash
 docker build -t sar-person-detector:v1 .
 docker run -d --name sar-test -p 8001:8000 -e USE_MOCK_MODEL=true sar-person-detector:v1
-curl -s [http://127.0.0.1:8001/health](http://127.0.0.1:8001/health)
-curl -s -X POST [http://127.0.0.1:8001/predict](http://127.0.0.1:8001/predict) -F "file=@eval/images/01.jpg"
+sleep 2
+curl -s http://127.0.0.1:8001/health; echo ""
+curl -s -X POST http://127.0.0.1:8001/predict -F "file=@eval/images/01.jpg"; echo ""
 docker stop sar-test && docker rm sar-test
 ```
 
@@ -244,7 +267,7 @@ docker stop sar-test && docker rm sar-test
 ## Тесты и CI
 
 ```bash
-PYTHONPATH=. USE_MOCK_MODEL=true pytest -v tests/test_service.py
+PYTHONPATH=. USE_MOCK_MODEL=true .venv/bin/pytest -v tests/test_service.py
 ```
 
 Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) автоматически запускает `pytest` и проверку Quality Gate на каждый `push` и `pull_request` без GPU и скачивания весов.
