@@ -242,6 +242,7 @@ curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/invalid_text
 sudo apt-get update && sudo apt-get install -y docker.io
 sudo systemctl enable --now docker
 ```
+
 2. Запуск Docker-демона
 Перед сборкой образа убедитесь, что Docker запущен:
 
@@ -251,7 +252,8 @@ sudo systemctl enable --now docker
 ```bash
 docker ps
 ```
-(Если выводится Cannot connect to the Docker daemon — Docker не запущен.
+Если выводится `Cannot connect to the Docker daemon` — Docker не запущен.
+
 3. Сборка образа и проверка API
 ```bash
 docker build -t sar-person-detector:v1 .
@@ -259,7 +261,6 @@ docker run -d --name sar-test -p 8001:8000 -e USE_MOCK_MODEL=true sar-person-det
 sleep 2
 curl -s http://127.0.0.1:8001/health; echo ""
 curl -s -X POST http://127.0.0.1:8001/predict -F "file=@eval/images/01.jpg"; echo ""
-docker stop sar-test && docker rm sar-test
 ```
 
 ---
@@ -302,7 +303,7 @@ tail -n 5 artifacts/service_requests.jsonl
 # MODEL_PATH=artifacts/published/yolo26s_finetuned.onnx
 
 # Откат на baseline YOLO11s finetuned
-ACTIVE_MODEL_VERSION=v0_yolo11s_finetuned
+ACTIVE_MODEL_VERSION=v1_yolo11s_finetuned
 MODEL_PATH=models/yolo11s_finetuned.onnx
 CONF_THRESHOLD=0.25
 IOU_THRESHOLD=0.45
