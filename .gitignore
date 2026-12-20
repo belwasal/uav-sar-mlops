@@ -4,8 +4,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .env
-mlruns/
-mlflow.db
 airflow_home/
 models/*.onnx
 models/*.pt
