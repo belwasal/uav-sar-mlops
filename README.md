@@ -107,13 +107,16 @@ cp .env.example .env
   * `09–10.jpg` — `edge_empty_forest`
   * `11–12.jpg` — `edge_small_person`
   * `invalid_text.jpg`, `invalid_empty.jpg` — `invalid`
-* **Веса моделей (`*.pt`, `*.onnx`)** и сырые данные (`data/`, `wisard_raw/`) исключены через [`.gitignore`](.gitignore).
-  * Для реального инференса без переобучения скачайте веса из **GitHub Releases** (`v1.0`):
-    ```bash
-    mkdir -p artifacts/published models
-    curl -L -o artifacts/published/rtdetr_l_finetuned.onnx \
-      [https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/rtdetr_l_finetuned.onnx](https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/rtdetr_l_finetuned.onnx)
-    ```
+    
+* **Веса моделей** (`*.onnx`) и сырые данные (`data/`, `wisard_raw/`) исключены через [`.gitignore`](.gitignore).
+
+Для проверки работы пайплайна скачайте веса из **GitHub Releases** (`v1.0`) — в релизе лежат пары `zeroshot` и `finetuned`, но для запуска достаточно только `finetuned`:
+```bash
+mkdir -p models
+curl -L -o models/yolo11s_finetuned.onnx https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/yolo11s_finetuned.onnx
+curl -L -o models/yolo26s_finetuned.onnx https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/yolo26s_finetuned.onnx
+curl -L -o models/rtdetr_l_finetuned.onnx https://github.com/belwasal/uav-sar-mlops/releases/download/v1.0/rtdetr_l_finetuned.onnx
+```
   * Для быстрой проверки API и тестов без весов задайте `USE_MOCK_MODEL=true` в `.env`.
 
 ---
