@@ -41,6 +41,7 @@ flowchart LR
 ├── .dockerignore
 ├── .env.example
 ├── requirements.txt
+├── requirements-airflow.txt
 └── project_passport.md
 ```
 
@@ -73,12 +74,18 @@ flowchart LR
 ```bash
 git clone https://github.com/belwasal/uav-sar-mlops.git
 cd uav-sar-mlops
-
-python3.11 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip && pip install -r requirements.txt
-
 cp .env.example .env
+
+# 1. Основное окружение (пайплайн, API, MLflow 3.18.0)
+python3.11 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+
+# 2. Окружение для Apache Airflow 2.10.4
+python3.11 -m venv .venv-airflow
+.venv-airflow/bin/pip install --upgrade pip
+.venv-airflow/bin/pip install -r requirements-airflow.txt
+
 ```
 
 Основные переменные окружения (шаблон — [`.env.example`](.env.example), рабочий `.env` в [`.gitignore`](.gitignore)):
