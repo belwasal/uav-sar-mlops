@@ -6,11 +6,13 @@
 [![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.10.4-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-Детекция людей (`person`) на снимках с БПЛА (Search & Rescue, датасет **WiSARD**).
+## О проекте
 
-* **Пользователь:** координатор / оператор ПСО
-* **Путь реализации:** Вариант В (локальная ML-модель, CPU-only, ONNX Runtime)
-* **Метрики, версии и `run_id`:** [`project_passport.md`](project_passport.md)
+Сервис автоматического поиска людей (`person`) на снимках видимого спектра с БПЛА для поисково-спасательных операций (датасет **WiSARD**). Система принимает кадр через REST API, возвращает координаты ограничивающих рамок (`box: [x1, y1, x2, y2]`) и уверенность модели (`conf`), а при обновлении весов выполняет проверку качества (Quality Gate) перед выпуском.
+
+* **Задача и пользователь:** детекция людей на аэроснимках для координатора / оператора ПСО (быстрый просмотр большого числа кадров с вылета без пропуска людей).
+* **Выбранный путь:** Вариант В — локальная ML-модель на CPU (ONNX Runtime, без GPU и платных API).
+* **Оценка и выбор модели:** сравнение 6 конфигураций (`YOLO11s`, `YOLO26s`, `RT-DETR-L` в режимах `zeroshot` и `finetuned`) на изолированном наборе `eval_v1.jsonl` (14 кейсов). Метрики, версии, `run_id` и разбор ошибок — в [`project_passport.md`](project_passport.md).
 
 ---
 
