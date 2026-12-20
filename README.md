@@ -148,11 +148,11 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db
 
 ```bash
 # 1. Блокировка слабой модели на validate (Quality Gate)
-python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60
+.venv/bin/python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60 || true
 
 # 2. Успешный релиз и регистрация в MLflow Model Registry
-python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-recall 0.60 || true
-python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-recall 0.60 || true
+.venv/bin/python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-recall 0.60 || true
+.venv/bin/python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-recall 0.60 || true
 ```
 
 
@@ -165,6 +165,7 @@ python -m pipeline.run_pipeline --model models/yolo26s_finetuned.onnx --min-reca
 
 ```bash
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+export MPLBACKEND=Agg
 export AIRFLOW_HOME="$(pwd)/airflow_home"
 export AIRFLOW__CORE__DAGS_FOLDER="$(pwd)/dags"
 export AIRFLOW__CORE__LOAD_EXAMPLES=False
@@ -178,15 +179,19 @@ export PYTHONPATH="$(pwd)"
 Оффлайн-запуск через CLI с сохранением логов:
 
 ```bash
-# Проверка блокировки слабой модели
-airflow dags test sar_person_detection_lifecycle 2026-12-05 \
-  --conf '{"model_path": "models/yolo11s_finetuned.onnx", "min_recall_fppi1": 0.60}' \
-  > artifacts/airflow_blocked_run.log 2>&1 || true
-
-# Проверка успешного выпуска кандидата
-airflow dags test sar_person_detection_lifecycle 2026-12-05 \
+# Блокировка слабой модели на validate (Quality Gate)
+.venv-airflow/bin/airflow dags test sar_person_detection_lifecycle 2026-12-05 \
   --conf '{"model_path": "models/rtdetr_l_finetuned.onnx", "min_recall_fppi1": 0.60}' \
-  > artifacts/airflow_success_run.log 2>&1
+  > artifacts/airflow_blocked_rtdetr.log 2>&1 || true
+
+# Успешный выпуск кандидатов (YOLO11s и YOLO26s)
+.venv-airflow/bin/airflow dags test sar_person_detection_lifecycle 2026-12-05 \
+  --conf '{"model_path": "models/yolo11s_finetuned.onnx", "min_recall_fppi1": 0.60}' \
+  > artifacts/airflow_success_yolo11s.log 2>&1 || true
+
+.venv-airflow/bin/airflow dags test sar_person_detection_lifecycle 2026-12-05 \
+  --conf '{"model_path": "models/yolo26s_finetuned.onnx", "min_recall_fppi1": 0.60}' \
+  > artifacts/airflow_success_yolo26s.log 2>&1 || true
 ```
 
 * **Блокированный прогон:** [`artifacts/airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)
@@ -196,7 +201,7 @@ airflow dags test sar_person_detection_lifecycle 2026-12-05 \
 Запуск веб-интерфейса:
 
 ```bash
-airflow standalone
+PATH="$(pwd)/.venv-airflow/bin:$PATH" airflow standalone
 ```
 
 * **UI:** `http://localhost:8080` (логин `admin`, пароль выводится в терминал при старте)
