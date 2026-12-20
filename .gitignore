@@ -19,3 +19,4 @@ wizard_raw/
 notebooks/
 .DS_Store
 Thumbs.db
+.venv-airflow/
