@@ -6,8 +6,11 @@
 [![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.10.4-017CEE?logo=apacheairflow&logoColor=white)](https://airflow.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-Детекция людей (`person`) на снимках с БПЛА (Search & Rescue, датасет **WiSARD**) для координатора/оператора ПСО.
-Путь реализации: **Вариант В** (локальная ML-модель, CPU-only, ONNX Runtime). Метрики, версии и `run_id` — в [`project_passport.md`](project_passport.md).
+Детекция людей (`person`) на снимках с БПЛА (Search & Rescue, датасет **WiSARD**).
+
+* **Пользователь:** координатор / оператор ПСО
+* **Путь реализации:** Вариант В (локальная ML-модель, CPU-only, ONNX Runtime)
+* **Метрики, версии и `run_id`:** [`project_passport.md`](project_passport.md)
 
 ---
 
@@ -19,6 +22,25 @@ flowchart LR
     B --> C{<b>3. validate</b><br/>Quality Gate}
     C -- APPROVED --> D[<b>4. publish</b><br/>Релиз + MLflow Registry]
     C -- REJECTED --> E[Блокировка<br/>и лог ошибки]
+```
+
+### Структура репозитория
+
+```text
+.
+├── app/                      # FastAPI-сервис (main.py, config.py, adapter.py)
+├── pipeline/                 # Метрики, TIDE, D-RISE XAI, ONNX-детектор, Quality Gate
+├── dags/                     # Airflow DAG (sar_detection_dag.py)
+├── scripts/                  # Подготовка сплита и прогон экспериментов
+├── eval/                     # eval_v1.jsonl (14 кейсов) и images/
+├── tests/                    # Автотесты (test_service.py)
+├── artifacts/                # Отчёты, логи, xai/, flights_preview/, pipeline_state/
+├── .github/workflows/ci.yml  # CI (pytest + Quality Gate)
+├── Dockerfile
+├── .dockerignore
+├── .env.example
+├── requirements.txt
+└── project_passport.md
 ```
 
 | Путь | Назначение |
@@ -78,8 +100,12 @@ cp .env.example .env
 ## Данные и eval-набор
 
 * **Источник:** [WiSARD](https://www.kaggle.com/datasets/franky0pop/wisard) (снимки видимого спектра `_VIS_`). Разделение — **Group Split по вылетам** ([`scripts/prepare_data.py`](scripts/prepare_data.py)).
-* **Eval-набор:** [`eval/eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов: `01–08.jpg` — `normal`, `09–10.jpg` — `edge_empty_forest`, `11–12.jpg` — `edge_small_person`, `invalid_text.jpg` и `invalid_empty.jpg` — `invalid`).
-* **Веса моделей (`*.pt`, `*.onnx`)** и сырые данные (`data/`, `wisard_raw/`) исключены через [`.gitignore`](.gitignore).
+* **Eval-набор:** [`eval/eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов):
+  * `01–08.jpg` — `normal`
+  * `09–10.jpg` — `edge_empty_forest`
+  * `11–12.jpg` — `edge_small_person`
+  * `invalid_text.jpg`, `invalid_empty.jpg` — `invalid`
+* **Исключено через [`.gitignore`](.gitignore):** веса моделей (`*.pt`, `*.onnx`) и сырые данные (`data/`, `wisard_raw/`).
 
 ---
 
@@ -90,7 +116,9 @@ python -m scripts.run_experiments
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-UI: `http://127.0.0.1:5000`. Сводка метрик — [`artifacts/models_comparison.json`](artifacts/models_comparison.json), карты D-RISE — [`artifacts/xai/`](artifacts/xai/).
+* **UI:** `http://127.0.0.1:5000`
+* **Сводка метрик:** [`artifacts/models_comparison.json`](artifacts/models_comparison.json)
+* **Карты D-RISE:** [`artifacts/xai/`](artifacts/xai/)
 
 ---
 
@@ -106,11 +134,14 @@ python -m pipeline.run_pipeline --model models/yolo11s_finetuned.onnx --min-reca
 python -m pipeline.run_pipeline --model models/rtdetr_l_finetuned.onnx --min-recall 0.60
 ```
 
-Логи прогонов: [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log), [`airflow_success_run.log`](artifacts/airflow_success_run.log). Состояние шагов: [`artifacts/pipeline_state/`](artifacts/pipeline_state/).
+* **Блокированный прогон:** [`artifacts/airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)
+* **Успешный прогон:** [`artifacts/airflow_success_run.log`](artifacts/airflow_success_run.log)
+* **Состояние шагов:** [`artifacts/pipeline_state/`](artifacts/pipeline_state/)
 
 ### Airflow
 
-DAG `sar_person_detection_lifecycle` ([`dags/sar_detection_dag.py`](dags/sar_detection_dag.py)), `prepare >> evaluate >> validate >> publish`, `retries=1`.
+* **DAG:** `sar_person_detection_lifecycle` ([`dags/sar_detection_dag.py`](dags/sar_detection_dag.py))
+* **Граф:** `prepare >> evaluate >> validate >> publish` (`retries=1`)
 
 ```bash
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
@@ -124,7 +155,7 @@ airflow dags list
 airflow standalone
 ```
 
-UI: `http://localhost:8080`.
+* **UI:** `http://localhost:8080`
 
 ---
 
@@ -136,7 +167,8 @@ UI: `http://localhost:8080`.
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Эндпоинты: `GET /health`, `GET /version`, `POST /predict` (`multipart/form-data`). Swagger UI: `http://127.0.0.1:8000/docs`.
+* **Swagger UI:** `http://127.0.0.1:8000/docs`
+* **Эндпоинты:** `GET /health`, `GET /version`, `POST /predict` (`multipart/form-data`)
 
 ```bash
 curl -s [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
@@ -167,12 +199,17 @@ Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) гоняет `py
 
 ## Логирование и Rollback
 
-* **Логи:** JSONL в [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl) (`timestamp_utc`, `request_id`, `status`, `http_code`, `model_version`, `input_size_kb`, `latency_ms`). Бинарные кадры и секреты не логируются.
-* **Откат:** переключить `ACTIVE_MODEL_VERSION` и `MODEL_PATH` в `.env` на резервный профиль из [`.env.example`](.env.example), перезапустить сервис и выполнить smoke-test (`GET /version`, `POST /predict`).
+* **Логи:** JSONL в [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl)
+  * Поля: `timestamp_utc`, `request_id`, `status`, `http_code`, `model_version`, `input_size_kb`, `latency_ms`
+  * Бинарные кадры и секреты не логируются
+* **Откат:**
+  1. Переключить `ACTIVE_MODEL_VERSION` и `MODEL_PATH` в `.env` на резервный профиль из [`.env.example`](.env.example).
+  2. Перезапустить сервис.
+  3. Выполнить smoke-test (`GET /version`, `POST /predict`).
 
 ---
 
-## Ограничения и Troubleshooting
+## Ограничения
 
 * **Веса `.onnx`:** исключены через `.gitignore`; для проверки API и тестов без обучения задайте `USE_MOCK_MODEL=true` в `.env`.
 * **Airflow на macOS:** для избежания блокировок `fork()` + OpenMP/`onnxruntime` требуется `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES`.
