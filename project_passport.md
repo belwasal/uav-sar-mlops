@@ -6,7 +6,7 @@
 * **Выбранный вариант:** **Путь В** (локальная ML-модель с CPU-инференсом через ONNX Runtime).
 * **Активная версия выпуска:** `v1_yolo26s_finetuned` (тег Docker-образа: `sar-person-detector:v1`).
 
-## 2. Версии и воспроизводимость (Lineage)
+## 2. Версии и воспроизводимость
 * **Окружение:** Python `3.11.2`, `ultralytics>=8.3.0`, `onnxruntime>=1.19.0`, `fastapi>=0.115.0`, `mlflow=3.18.0`, `apache-airflow==2.10.4` (зависимости зафиксированы в `requirements.txt` и `requirements-airflow.txt`).
 * **Данные обучения:** датасет **WiSARD** (`franky0pop/wisard`), спектр `VIS` (6 108 кадров из 8 полётов). Применён строгий **Group Split по вылетам** (`seed=42`, скрипт `scripts/prepare_data.py`), исключающий утечку соседних кадров видеопотока (`train`: 5 полётов, `val`: 2 полёта, `eval`: изолированный полёт `200717_Mission`).
 * **Проверочный набор (Eval):** `eval/eval_v1.jsonl` (14 кейсов: 8 `normal`, 2 `edge_empty_forest`, 2 `edge_small_person`, 2 `invalid`).
