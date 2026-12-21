@@ -8,7 +8,7 @@
 
 ## 2. Версии и воспроизводимость
 * **Окружение:** Python `3.11.2`, `ultralytics>=8.3.0`, `onnxruntime>=1.19.0`, `fastapi>=0.115.0`, `mlflow=3.18.0`, `apache-airflow==2.10.4` (зависимости зафиксированы в `requirements.txt` и `requirements-airflow.txt`).
-* **Данные обучения:** датасет **WiSARD** (`franky0pop/wisard`), спектр `VIS` (6 108 кадров из 8 полётов). Применён строгий **Group Split по вылетам** (`seed=42`, скрипт `scripts/prepare_data.py`), исключающий утечку соседних кадров видеопотока (`train`: 5 полётов, `val`: 2 полёта, `eval`: изолированный полёт `200717_Mission`).
+* **Данные обучения:** датасет **[WiSARD](https://www.kaggle.com/datasets/franky0pop/wisard/data)** (`franky0pop/wisard`, спектр `VIS`, 6 108 кадров из 8 полётов). Применён строгий **Group Split по вылетам** (`seed=42`, скрипт [`scripts/prepare_data.py`](scripts/prepare_data.py)), исключающий утечку соседних кадров видеопотока (`train`: 5 полётов, `val`: 2 полёта, `eval`: изолированный полёт `200717_Mission`).
 * **Проверочный набор (Eval):** `eval/eval_v1.jsonl` (14 кейсов: 8 `normal`, 2 `edge_empty_forest`, 2 `edge_small_person`, 2 `invalid`).
 * **Модель и признаки:** `yolo26s.onnx` (дообученная на сплите WiSARD с заморозкой 10 слоёв `freeze=10`, `imgsz=800`, `lr0=0.001`, `epochs=12`, `batch=8`, `seed=42`) → экспортирована в `artifacts/published/yolo26s_finetuned.onnx` (`SHA-256`: `f8ca4e6fbb4bf543`).
 
