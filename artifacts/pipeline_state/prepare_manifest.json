@@ -1,9 +1,9 @@
 {
   "step": "prepare",
-  "timestamp_utc": "2026-12-06T19:18:15.261184+00:00",
-  "model_name": "yolo26s_finetuned",
-  "model_path": "models/yolo26s_finetuned.onnx",
-  "model_sha256": "f8ca4e6fbb4bf543",
+  "timestamp_utc": "2026-12-20T21:48:52.370889+00:00",
+  "model_name": "rtdetr_l_finetuned",
+  "model_path": "models/rtdetr_l_finetuned.onnx",
+  "model_sha256": "d6006353d8e6181b",
   "eval_path": "eval/eval_v1.jsonl",
   "eval_sha256": "e86fde2ef9e4b8ca",
   "eval_cases_count": 14

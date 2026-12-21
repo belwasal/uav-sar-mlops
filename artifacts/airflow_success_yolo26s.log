@@ -1,0 +1,54 @@
+/Users/regina/projects/hse/uav-sar-mlops/.venv-airflow/lib/python3.11/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-12-21T00:42:30.403+0300] {dagbag.py:588} INFO - Filling up the DagBag from /Users/regina/projects/hse/uav-sar-mlops/dags
+[2026-12-21T00:42:30.418+0300] {dag.py:4435} INFO - dagrun id: sar_person_detection_lifecycle
+[2026-12-21T00:42:30.427+0300] {dag.py:4451} INFO - created dagrun <DagRun sar_person_detection_lifecycle @ 2026-12-05 00:00:00+00:00: manual__2026-12-05T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-21T00:42:30.432+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-21T00:42:30.432+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.prepare manual__2026-12-05T00:00:00+00:00 [scheduled]>
+[2026-12-21 00:42:30,444] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:30.444+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:30.444+0300] {taskinstance.py:731} INFO - ::endgroup::
+[PREPARE OK] Модель: yolo26s_finetuned (sha256=f8ca4e6fbb4bf543)
+
+[2026-12-21 00:42:31,070] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:31.070+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:31.072+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-21T00:42:31.073+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=prepare, run_id=manual__2026-12-05T00:00:00+00:00, execution_date=20261205T000000, start_date=, end_date=20261220T214231
+[2026-12-21T00:42:31.075+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-21T00:42:31.078+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-21T00:42:31.078+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.evaluate manual__2026-12-05T00:00:00+00:00 [scheduled]>
+[2026-12-21 00:42:31,082] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:31.082+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:31.082+0300] {taskinstance.py:731} INFO - ::endgroup::
+[EVALUATE OK] yolo26s_finetuned | Recall@FPPI=1.0: 0.8333 | mAP@0.5: 0.3595 | Latency: 81.41 ms
+
+[2026-12-21 00:42:33,094] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:33.094+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:33.096+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-21T00:42:33.096+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=evaluate, run_id=manual__2026-12-05T00:00:00+00:00, execution_date=20261205T000000, start_date=, end_date=20261220T214233
+[2026-12-21T00:42:33.097+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-21T00:42:33.100+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-21T00:42:33.100+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.validate manual__2026-12-05T00:00:00+00:00 [scheduled]>
+[2026-12-21 00:42:33,105] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:33.105+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:33.105+0300] {taskinstance.py:731} INFO - ::endgroup::
+[QUALITY GATE APPROVED] Модель yolo26s_finetuned прошла проверку (Recall@FPPI=1.0=0.8333)
+
+[2026-12-21 00:42:33,710] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:33.710+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:33.712+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-21T00:42:33.712+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=validate, run_id=manual__2026-12-05T00:00:00+00:00, execution_date=20261205T000000, start_date=, end_date=20261220T214233
+[2026-12-21T00:42:33.713+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-21T00:42:33.716+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=publish map_index=-1
+[2026-12-21T00:42:33.716+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: sar_person_detection_lifecycle.publish manual__2026-12-05T00:00:00+00:00 [scheduled]>
+[2026-12-21 00:42:33,720] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:33.720+0300] {taskinstance.py:3132} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='sar_mlops' AIRFLOW_CTX_DAG_ID='sar_person_detection_lifecycle' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-12-05T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-05T00:00:00+00:00'
+[2026-12-21T00:42:33.721+0300] {taskinstance.py:731} INFO - ::endgroup::
+[PUBLISH OK] Выпущена версия v10_yolo26s_finetuned -> artifacts/published/active_release.json
+
+[2026-12-21 00:42:34,650] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:34.650+0300] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T00:42:34.652+0300] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2026-12-21T00:42:34.652+0300] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=sar_person_detection_lifecycle, task_id=publish, run_id=manual__2026-12-05T00:00:00+00:00, execution_date=20261205T000000, start_date=, end_date=20261220T214234
+[2026-12-21T00:42:34.654+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=publish map_index=-1
+[2026-12-21T00:42:34.655+0300] {dagrun.py:854} INFO - Marking run <DagRun sar_person_detection_lifecycle @ 2026-12-05 00:00:00+00:00: manual__2026-12-05T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-21T00:42:34.655+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=sar_person_detection_lifecycle, execution_date=2026-12-05 00:00:00+00:00, run_id=manual__2026-12-05T00:00:00+00:00, run_start_date=2026-12-05 00:00:00+00:00, run_end_date=2026-12-20 21:42:34.655366+00:00, run_duration=1374154.655366, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-05 00:00:00+00:00, data_interval_end=2026-12-05 00:00:00+00:00, dag_hash=None
