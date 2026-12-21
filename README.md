@@ -11,7 +11,8 @@
 * **Задача и пользователь:** детекция людей на аэроснимках для координатора / оператора ПСО (быстрый просмотр большого числа кадров с вылета без пропуска людей).
 * **Выбранный путь:** Вариант В — локальная ML-модель на CPU (ONNX Runtime, без GPU и платных API).
 * **Оценка и выбор модели:** сравнение 6 конфигураций (`YOLO11s`, `YOLO26s`, `RT-DETR-L` в режимах `zeroshot` и `finetuned`) на изолированном наборе `eval_v1.jsonl` (14 кейсов). 
-Метрики, версии, `run_id` и разбор ошибок — в [`project_passport.md`](project_passport.md).
+
+> **Паспорт проекта:** полные метрики экспериментов, версии моделей, `run_id` в MLflow, разбор ошибок и регламент rollback зафиксированы в **[`project_passport.md`](project_passport.md)**.
 
 ---
 
@@ -25,42 +26,7 @@ flowchart LR
     C -- REJECTED --> E[Блокировка<br/>и лог ошибки]
 ```
 
-### Структура репозитория
-
-```text
-.
-├── app/                      # FastAPI-сервис (main.py, config.py, adapter.py)
-├── pipeline/                 # Метрики, TIDE, D-RISE XAI, ONNX-детектор, Quality Gate
-├── dags/                     # Airflow DAG (sar_detection_dag.py)
-├── scripts/                  # Подготовка сплита и прогон экспериментов
-├── eval/                     # eval_v1.jsonl (14 кейсов) и images/
-├── tests/                    # Автотесты (test_service.py)
-├── artifacts/                # Отчёты, логи, xai/, flights_preview/, pipeline_state/
-├── .github/workflows/ci.yml  # CI (pytest + Quality Gate)
-├── Dockerfile
-├── .dockerignore
-├── .env.example
-├── requirements.txt
-├── requirements-airflow.txt
-└── project_passport.md
-```
-
-| Путь | Назначение |
-| --- | --- |
-| [`project_passport.md`](project_passport.md) | Паспорт проекта: версии, метрики, `run_id`, разбор ошибок, rollback |
-| [`app/`](app/) | FastAPI-сервис ([`main.py`](app/main.py)), конфигурация ([`config.py`](app/config.py)), адаптер инференса ([`adapter.py`](app/adapter.py)) |
-| [`pipeline/`](pipeline/) | Метрики ([`metrics.py`](pipeline/metrics.py)), TIDE ([`tide_errors.py`](pipeline/tide_errors.py)), D-RISE XAI ([`xai_drise.py`](pipeline/xai_drise.py)), ONNX-детектор ([`evaluator.py`](pipeline/evaluator.py)), шаги и Quality Gate ([`steps.py`](pipeline/steps.py), [`run_pipeline.py`](pipeline/run_pipeline.py)) |
-| [`dags/`](dags/) | Airflow DAG [`sar_detection_dag.py`](dags/sar_detection_dag.py) (`prepare >> evaluate >> validate >> publish`) |
-| [`scripts/`](scripts/) | Подготовка сплита ([`prepare_data.py`](scripts/prepare_data.py)) и прогон экспериментов ([`run_experiments.py`](scripts/run_experiments.py)) |
-| [`eval/`](eval/) | Эталон [`eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов) и изображения ([`eval/images/`](eval/images/)) |
-| [`tests/`](tests/) | Автотесты [`test_service.py`](tests/test_service.py) (API, валидация входов, Quality Gate) |
-| [`artifacts/`](artifacts/) | Отчёты ([`models_comparison.json`](artifacts/models_comparison.json), `eval_report_*.json`), логи ([`service_requests.jsonl`](artifacts/service_requests.jsonl), [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log), [`airflow_success_run.log`](artifacts/airflow_success_run.log)), карты [`xai/`](artifacts/xai/), превью [`flights_preview/`](artifacts/flights_preview/) |
-| [`Dockerfile`](Dockerfile) · [`.dockerignore`](.dockerignore) | CPU-образ на базе `python:3.11-slim` |
-| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI: `pytest` и проверка Quality Gate (`USE_MOCK_MODEL=true`) |
-
----
-
-## Prerequisites
+## Системные требования
 
 * Python 3.11+ (`venv` / `pip`)
 * Linux / macOS / Windows (WSL2)
@@ -120,7 +86,6 @@ python3.11 -m venv .venv-airflow
 | [`mlflow.db`](mlflow.db) · [`mlruns/`](mlruns/) | База трекинга и артефакты MLflow |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI: `pytest` и проверка Quality Gate |
 | [`Dockerfile`](Dockerfile) · [`.env.example`](.env.example) | Сборка CPU-образа и шаблон переменных окружения |
-
 
 
 ## Данные, модели и eval-набор
@@ -248,31 +213,33 @@ curl -s -X POST http://127.0.0.1:8000/predict -F "file=@eval/images/invalid_text
 ```
 
 ### Docker
-1. Установка Docker (если ещё не установлен)
 
-* **macOS:** установите [Docker Desktop](https://www.docker.com/products/docker-desktop/) или через Homebrew:
-  ```bash
-  brew install --cask docker
-  ```
-* **Windows:** установите Docker Desktop for Windows (потребуется WSL 2).
-* Linux (Ubuntu/Debian):
-```bash
-sudo apt-get update && sudo apt-get install -y docker.io
-sudo systemctl enable --now docker
-```
+<details>
+<summary>Установка Docker и запуск демона (если ещё не установлен)</summary>
 
-2. Запуск Docker-демона
-Перед сборкой образа убедитесь, что Docker запущен:
+1. **Установка Docker:**
+   * **macOS:** установите [Docker Desktop](https://www.docker.com/products/docker-desktop/) или через Homebrew:
+     ```bash
+     brew install --cask docker
+     ```
+   * **Windows:** установите Docker Desktop for Windows (потребуется WSL 2).
+   * **Linux (Ubuntu/Debian):**
+     ```bash
+     sudo apt-get update && sudo apt-get install -y docker.io
+     sudo systemctl enable --now docker
+     ```
 
-На macOS: откройте приложение Docker (open -a Docker) и дождитесь статуса Engine running в верхней панели (если используете альтернативу: colima start или open -a OrbStack).
+2. **Запуск Docker-демона:**
+   * **macOS:** откройте приложение Docker (`open -a Docker`) и дождитесь статуса *Engine running* в верхней панели (если используете альтернативу: `colima start` или `open -a OrbStack`).
+   * Проверьте доступность демона:
+     ```bash
+     docker ps
+     ```
+     *(Если выводится `Cannot connect to the Docker daemon` — Docker не запущен).*
 
-Проверьте доступность демона:
-```bash
-docker ps
-```
-Если выводится `Cannot connect to the Docker daemon` — Docker не запущен.
+</details>
 
-3. Сборка образа и проверка API
+Сборка образа и проверка API:
 ```bash
 docker build -t sar-person-detector:v1 .
 docker run -d --name sar-test -p 8001:8000 -e USE_MOCK_MODEL=true sar-person-detector:v1
@@ -312,7 +279,7 @@ tail -n 5 artifacts/service_requests.jsonl
 {"timestamp_utc": "2026-12-20T22:15:01Z", "request_id": "a1b2c3d4", "status": "ok", "http_code": 200, "model_version": "v1_yolo26s_finetuned", "input_size_kb": 142.5, "latency_ms": 48.2}
 ```
 
-Откат (Rollback) на резервную модель
+### Откат (Rollback) на резервную модель
 Если активная версия v1_yolo26s_finetuned работает нестабильно, переключите сервис на baseline-профиль v1_yolo11s_finetuned из `.env.example`:
 1. В файле `.env` закомментируйте блок активной версии и раскомментируйте заготовку для отката:
 ```txt
