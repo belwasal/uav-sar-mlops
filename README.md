@@ -105,6 +105,24 @@ python3.11 -m venv .venv-airflow
 
 ---
 
+## Структура репозитория
+
+* **[`project_passport.md`](project_passport.md)** — паспорт проекта: метрики моделей, `run_id`, разбор ошибок и регламент rollback
+* **[`app/`](app/)** — FastAPI-сервис (`/predict`, `/health`, `/version`, инференс-адаптер и конфигурация)
+* **[`pipeline/`](pipeline/)** — модули оценки: ONNX-инференс, расчёт метрик, TIDE, D-RISE XAI и Quality Gate
+* **[`dags/`](dags/)** — оркестрация в Apache Airflow ([`sar_detection_dag.py`](dags/sar_detection_dag.py): `prepare >> evaluate >> validate >> publish`)
+* **[`scripts/`](scripts/)** — скрипты group split данных и пакетного прогона экспериментов
+* **[`eval/`](eval/)** — эталонный датасет [`eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов) и снимки [`images/`](eval/images/)
+* **[`tests/`](tests/)** — автотесты API и Quality Gate ([`test_service.py`](tests/test_service.py))
+* **[`artifacts/`](artifacts/)** — результаты прогонов, метрики и эксплуатационные логи:
+  * [`models_comparison.json`](artifacts/models_comparison.json) и `eval_report_*.json` — сводные и детальные метрики 6 конфигураций моделей
+  * [`service_requests.jsonl`](artifacts/service_requests.jsonl) — журнал запросов к API
+  * [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log) и [`airflow_success_run.log`](artifacts/airflow_success_run.log) — логи блокировки и успешного выпуска в DAG
+  * [`xai/`](artifacts/xai/) — карты интерпретации ошибок D-RISE
+* **Трекинг экспериментов:** база [`mlflow.db`](mlflow.db) и хранилище артефактов [`mlruns/`](mlruns/)
+* **Инфраструктура и CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`Dockerfile`](Dockerfile), [`.env.example`](.env.example), [`requirements.txt`](requirements.txt)
+
+
 ## Данные, модели и eval-набор
 
 * **Источник данных:** [WiSARD](https://www.kaggle.com/datasets/franky0pop/wisard) (снимки видимого спектра `_VIS_`). Разделение — **Group Split по вылетам** ([`scripts/prepare_data.py`](scripts/prepare_data.py)).
