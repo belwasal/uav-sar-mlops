@@ -107,20 +107,20 @@ python3.11 -m venv .venv-airflow
 
 ## Структура репозитория
 
-* **[`project_passport.md`](project_passport.md)** — паспорт проекта: метрики моделей, `run_id`, разбор ошибок и регламент rollback
-* **[`app/`](app/)** — FastAPI-сервис (`/predict`, `/health`, `/version`, инференс-адаптер и конфигурация)
-* **[`pipeline/`](pipeline/)** — модули оценки: ONNX-инференс, расчёт метрик, TIDE, D-RISE XAI и Quality Gate
-* **[`dags/`](dags/)** — оркестрация в Apache Airflow ([`sar_detection_dag.py`](dags/sar_detection_dag.py): `prepare >> evaluate >> validate >> publish`)
-* **[`scripts/`](scripts/)** — скрипты group split данных и пакетного прогона экспериментов
-* **[`eval/`](eval/)** — эталонный датасет [`eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов) и снимки [`images/`](eval/images/)
-* **[`tests/`](tests/)** — автотесты API и Quality Gate ([`test_service.py`](tests/test_service.py))
-* **[`artifacts/`](artifacts/)** — результаты прогонов, метрики и эксплуатационные логи:
-  * [`models_comparison.json`](artifacts/models_comparison.json) и `eval_report_*.json` — сводные и детальные метрики 6 конфигураций моделей
-  * [`service_requests.jsonl`](artifacts/service_requests.jsonl) — журнал запросов к API
-  * [`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log) и [`airflow_success_run.log`](artifacts/airflow_success_run.log) — логи блокировки и успешного выпуска в DAG
-  * [`xai/`](artifacts/xai/) — карты интерпретации ошибок D-RISE
-* **Трекинг экспериментов:** база [`mlflow.db`](mlflow.db) и хранилище артефактов [`mlruns/`](mlruns/)
-* **Инфраструктура и CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`Dockerfile`](Dockerfile), [`.env.example`](.env.example), [`requirements.txt`](requirements.txt)
+| Путь | Назначение |
+| :--- | :--- |
+| [`project_passport.md`](project_passport.md) | Паспорт проекта: метрики моделей, `run_id`, разбор ошибок и rollback |
+| [`app/`](app/) | FastAPI-сервис (`/predict`, `/health`, `/version`, адаптер и конфиг) |
+| [`pipeline/`](pipeline/) | ONNX-инференс, метрики, TIDE, D-RISE XAI и Quality Gate |
+| [`dags/`](dags/) | Airflow DAG [`sar_detection_dag.py`](dags/sar_detection_dag.py) (`prepare >> evaluate >> validate >> publish`) |
+| [`scripts/`](scripts/) | Скрипты group split данных и прогона экспериментов |
+| [`eval/`](eval/) | Эталон [`eval_v1.jsonl`](eval/eval_v1.jsonl) (14 кейсов) и снимки [`images/`](eval/images/) |
+| [`tests/`](tests/) | Автотесты API и Quality Gate ([`test_service.py`](tests/test_service.py)) |
+| [`artifacts/`](artifacts/) | Отчёты ([`models_comparison.json`](artifacts/models_comparison.json)), логи API и Airflow, карты [`xai/`](artifacts/xai/) |
+| [`mlflow.db`](mlflow.db) · [`mlruns/`](mlruns/) | База трекинга и артефакты MLflow |
+| [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | CI: `pytest` и проверка Quality Gate |
+| [`Dockerfile`](Dockerfile) · [`.env.example`](.env.example) | Сборка CPU-образа и шаблон переменных окружения |
+
 
 
 ## Данные, модели и eval-набор
