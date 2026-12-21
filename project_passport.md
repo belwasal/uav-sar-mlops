@@ -37,28 +37,35 @@
    Обе модели показали высокий `mAP@0.5` (`0.4783` и `0.3707`), но генерировали более `1000 FP / 1000 кадров` на контрастных элементах ландшафта. End-to-end архитектура `yolo26s_finetuned` снизила этот показатель до `166.67 FP / 1000 кадров`.
 
 ## 4. MLflow и трекинг артефактов
-* **Хранилище MLflow:** `sqlite:///mlflow.db`, эксперименты `sar_person_detection_v2` (обучение) и `sar_person_detection` (пайплайн выпуска).
+* **Хранилище MLflow:** `sqlite:///mlflow.db` ([`mlflow.db`](mlflow.db)), эксперименты `sar_person_detection_v2` (обучение) и `sar_person_detection` (пайплайн выпуска).
 * **Run ID выбранного выпуска (`yolo26s_finetuned`):** `b6853edff126479bb14ee85913965024` (обучение: `f86f169c581b4e5882e11bd9cdd7a9d2`).
 * **Model Registry:** модель `sar_person_detector`, версия **`1`** (`v1_yolo26s_finetuned`, актуальный манифест — `artifacts/published/active_release.json`).
-* **Артефакты и логи:** `artifacts/models_comparison.json`, `artifacts/eval_report_*.json`, тепловые карты интерпретируемости D-RISE `artifacts/xai/drise_*.png`, структурированный лог API-запросов `artifacts/service_requests.jsonl`.
+* **Артефакты и логи:**
+  * Сводка и отчёты: [`models_comparison.json`](artifacts/models_comparison.json), `eval_report_*.json`
+  * Интерпретация моделей (D-RISE): [`artifacts/xai/`](artifacts/xai/)
+  * Журнал запросов API: [`service_requests.jsonl`](artifacts/service_requests.jsonl)
+
 
 ## 5. Pipeline и Airflow
-* **Шаги конвейера (`pipeline/steps.py`):** `prepare` → `evaluate` → `validate` → `publish`.
-* **Airflow DAG:** `sar_person_detection_lifecycle` (`dags/sar_detection_dag.py`).
+* **Шаги конвейера ([`pipeline/steps.py`](pipeline/steps.py)):** `prepare` → `evaluate` → `validate` → `publish`.
+* **Airflow DAG:** `sar_person_detection_lifecycle` ([`dags/sar_detection_dag.py`](dags/sar_detection_dag.py)).
 * **Подтверждение работы:**
-  * *Заблокированный запуск (`artifacts/airflow_blocked_run.log`):* `rtdetr_l_zeroshot.onnx` отклонена на шаге `validate` (`Recall@FPPI=1.0 = 0.5833 < 0.6000`, `Latency = 911.43 мс > 800.0 мс`), шаг `publish` заблокирован.
-  * *Успешный запуск (`artifacts/airflow_success_run.log`):* `yolo26s_finetuned.onnx` и `yolo11s_finetuned.onnx` прошли все 4 шага (`APPROVED` → `publish`).
-  * *Поведение при повторе (Idempotency):* повторный запуск идемпотентно обновляет манифесты в `artifacts/pipeline_state/` и `artifacts/published/active_release.json`.
+   * *Заблокированный запуск ([`airflow_blocked_run.log`](artifacts/airflow_blocked_run.log)):* `rtdetr_l_zeroshot.onnx` отклонена на шаге `validate` (`Recall@FPPI=1.0 = 0.5833 < 0.6000`, `Latency = 911.43 мс > 800.0 мс`), шаг `publish` заблокирован.
+  * *Успешный запуск ([`airflow_success_run.log`](artifacts/airflow_success_run.log)):* `yolo26s_finetuned.onnx` и `yolo11s_finetuned.onnx` прошли все 4 шага (`APPROVED` → `publish`).
+  * *Поведение при повторе (Idempotency):* повторный запуск идемпотентно обновляет манифесты в [`artifacts/pipeline_state/`](artifacts/pipeline_state/) и `artifacts/published/active_release.json`.
 
 ## 6. Сервис, контейнер и CI
-* **Маршруты FastAPI (`app/main.py`):** `GET /health`, `GET /version`, `POST /predict`.
-* **Docker-образ:** `Dockerfile` (`python:3.11-slim`), тег `sar-person-detector:v1`.
-* **Тесты и CI:** 5 автотестов в `tests/test_service.py` (проверка эндпоинтов, валидного фото, пустого/битого файла и блокировки Quality Gate); автоматический запуск в `.github/workflows/ci.yml`.
+* **Маршруты FastAPI ([`app/main.py`](app/main.py)):** `GET /health`, `GET /version`, `POST /predict`.
+* **Docker-образ:** [`Dockerfile`](Dockerfile) (`python:3.11-slim`), тег `sar-person-detector:v1`.
+* **Тесты и CI:** 5 автотестов в [`tests/test_service.py`](tests/test_service.py) (проверка эндпоинтов, валидного фото, пустого/битого файла и блокировки Quality Gate); автоматический запуск в [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
 
 ## 7. Мониторинг, ресурсы и безопасность
-* **Логирование и метрики эксплуатации:** каждый запрос фиксируется в `artifacts/service_requests.jsonl` с полями `timestamp_utc`, `request_id` (UUID4), `status`, `http_code`, `model_version`, `image_resolution`, `input_size_kb`, `detections_count`, `latency_ms`.
-* **Сигналы деградации и откат (Rollback):**
-  * *Пороги тревоги:* доля ошибок `HTTP 4xx/5xx > 5%`, задержка `p95 latency > 800 мс` на CPU или падение доли кадров с детекциями на контрольном потоке оператора ниже `0.60` (сбор отложенной разметки — через сохранение спорных кадров с пометкой координатора ПСО для пополнения `eval_v2`).
-  * *Процедура отката:* в файле `.env` переключить `ACTIVE_MODEL_VERSION` на резервный профиль `v1_yolo11s_finetuned` (`MODEL_PATH=models/v1_yolo11s_finetuned.onnx`, `CONF_THRESHOLD=0.25`), перезапустить сервис/контейнер и выполнить smoke-test `GET /health` и `POST /predict`.
+* **Логирование и метрики эксплуатации:** каждый запрос фиксируется в [`artifacts/service_requests.jsonl`](artifacts/service_requests.jsonl) с полями `timestamp_utc`, `request_id` (UUID4), `status`, `http_code`, `model_version`, `image_resolution`, `input_size_kb`, `detections_count`, `latency_ms`.
+* **Сигналы деградации:**
+  * *Пороги тревоги:* доля ошибок `HTTP 4xx/5xx > 5%`, задержка `p95 latency > 800 мс` на CPU или падение доли кадров с детекциями на контрольном потоке оператора ниже `0.60`.
+  * *Сбор отложенной разметки:* сохранение спорных кадров с пометкой координатора ПСО для пополнения `eval_v2`.
+* **Регламент отката (Rollback):** в файле `.env` переключить `ACTIVE_MODEL_VERSION` на резервный профиль `v1_yolo11s_finetuned` (`MODEL_PATH=models/yolo11s_finetuned.onnx`, `CONF_THRESHOLD=0.25`), перезапустить сервис/контейнер и выполнить smoke-test `GET /health` и `POST /predict`.
 * **Ресурсы и стоимость:** стоимость эксплуатации — условно бесплатно (локальный CPU); инференс 4K-снимка занимает ~220–415 мс и ~450 МБ RAM.
-* **Безопасность и данные:** максимальный размер загружаемого файла ограничен `MAX_IMAGE_SIZE_MB=10` (`HTTP 413`), пустые и неграфические файлы отсекаются до вызова модели (`HTTP 400`). В логи не попадают изображения и секреты; `.env` исключён из Git через `.gitignore`.
+* **Безопасность и данные:** максимальный размер загружаемого файла ограничен `MAX_IMAGE_SIZE_MB=10` (`HTTP 413`), пустые и неграфические файлы отсекаются до вызова модели (`HTTP 400`). В логи не попадают изображения и секреты; `.env` исключён из Git через [`.gitignore`](.gitignore).
+
